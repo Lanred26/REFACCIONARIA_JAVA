@@ -1,5 +1,0 @@
-INVENTARIO
-Generado: 26/05/2026 22:46:10
--------------------------------------
-[FIL-1234] Filtro de aceite - Gonher | Precio: $189.55 | Stock: 17 pzas  | Nacional - Proveedor: Autopartes MX
-[BOM-4411] Bomba de agua - Interfil | Precio: $1300.00 | Stock: 5 pzas  | Importada de: Alemania | precio con impuesto: $nu
