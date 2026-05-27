@@ -53,4 +53,21 @@ public class InventarioRefaccionaria {
 	public List<Refaccion> getListaRefacciones(){
 	    return new ArrayList<>(listaRefacciones);
 	}
+	
+	public void cargarDesdeArchivo() {
+	    List<Refaccion> cargadas = ManejadorArchivos.cargarInventarioBinario();
+	    listaRefacciones.addAll(cargadas);
+	}
+	
+	public void registrarRefaccion(Refaccion refaccion) throws ValidacionException {
+	    Validador.validarCodigo(refaccion.getCodigo());
+	    Validador.validarTexto(refaccion.getNombre(), "Nombre");
+	    Validador.validarTexto(refaccion.getMarca(), "Marca");
+	    Validador.validarPrecio(refaccion.getPrecio());
+	    Validador.validarStock(refaccion.getStock());
+	    if (buscarPorCodigo(refaccion.getCodigo()) != null) {
+	        throw new ValidacionException("Ya existe una refaccion con codigo: " + refaccion.getCodigo());
+	    }
+	    listaRefacciones.add(refaccion);
+	}
 }
